@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modbus-t35-framing-title modbus-t35-framing-desc" id="modbus-t35-framing-root">
+        <title id="modbus-t35-framing-title">T3.5 静默分帧的原理</title>
+        <desc id="modbus-t35-framing-desc">定时器启动后一直不停：帧到来之前它自由计数，数值不定；串口每收到一个字节就把计数清零，帧内字节间隔很短所以计数远达不到阈值；最后一字节之后线上静默满 1.75 毫秒，计数达到 1750 触发中断，从站据此判定一帧结束，随后计数器从 0 继续计数。</desc>
+        <defs>
+      <style>#modbus-t35-framing-root { --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', 'Songti SC', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --font-sans-cn:  'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      #modbus-t35-framing-root { font-family: var(--font-sans-cn); color: var(--color-ink); }
+      #modbus-t35-framing-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#modbus-t35-framing-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="modbus-t35-framing-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="modbus-t35-framing-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="modbus-t35-framing-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <text x="912" y="76" fill="#5a6580" font-size="12" font-weight="500" text-anchor="end" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">示意图，横向未按时间比例</text>
+
+        <!-- 帧标题 -->
+        <g font-size="12" font-weight="600" fill="#4f5d75" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="336" y="96">请求帧：读 9 个输入寄存器，共 8 字节</text>
+          <text x="720" y="96">响应帧：9 个寄存器，共 23 字节</text>
+        </g>
+
+        <!-- 线上的字节：每个方格是一个字节 -->
+        <g fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.30">
+          <rect x="208" y="112" width="32" height="40"/>
+          <rect x="240" y="112" width="32" height="40"/>
+          <rect x="272" y="112" width="32" height="40"/>
+          <rect x="304" y="112" width="32" height="40"/>
+          <rect x="336" y="112" width="32" height="40"/>
+          <rect x="368" y="112" width="32" height="40"/>
+          <rect x="400" y="112" width="32" height="40"/>
+          <rect x="432" y="112" width="32" height="40"/>
+          <rect x="592" y="112" width="32" height="40"/>
+          <rect x="624" y="112" width="32" height="40"/>
+          <rect x="656" y="112" width="32" height="40"/>
+          <rect x="688" y="112" width="32" height="40"/>
+          <rect x="720" y="112" width="32" height="40"/>
+          <rect x="752" y="112" width="32" height="40"/>
+          <rect x="784" y="112" width="32" height="40"/>
+          <rect x="816" y="112" width="32" height="40"/>
+        </g>
+        <g font-size="11" fill="#2d3142" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">
+          <text x="224" y="137">01</text>
+          <text x="256" y="137">04</text>
+          <text x="288" y="137">00</text>
+          <text x="320" y="137">00</text>
+          <text x="352" y="137">00</text>
+          <text x="384" y="137">09</text>
+          <text x="416" y="137">30</text>
+          <text x="448" y="137">0C</text>
+          <text x="608" y="137">01</text>
+          <text x="640" y="137">04</text>
+          <text x="672" y="137">12</text>
+          <text x="704" y="137">08</text>
+          <text x="736" y="137">B9</text>
+          <text x="768" y="137">00</text>
+          <text x="800" y="137">00</text>
+          <text x="832" y="137">14</text>
+        </g>
+        <text x="868" y="137" fill="#5a6580" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">…</text>
+
+        <!-- 帧间静默 -->
+        <rect x="464" y="112" width="128" height="40" fill="#f5f5f5" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="528" y="137" fill="#4f5d75" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">静默</text>
+        <path d="M464,164 V172 H592 V164" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <text x="528" y="192" fill="#2d3142" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">静默计满 T3.5（1.75 ms），前一帧到此结束</text>
+
+        <!-- TIM6 计数值 -->
+        <text x="48" y="236" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">TIM6 计数值</text>
+        <g font-size="11" fill="#4f5d75" text-anchor="end" font-family="'Geist Mono', ui-monospace, monospace">
+          <text x="196" y="236">1750</text>
+          <text x="196" y="444">0</text>
+        </g>
+        <line x1="208" y1="232" x2="912" y2="232" stroke="#bf4520" stroke-width="1" stroke-dasharray="5,4"/>
+        <line x1="208" y1="440" x2="912" y2="440" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+
+        <!-- 帧到来之前：定时器空跑，数值不定，但斜率与帧内相同（每 32 px 涨 10.3 px） -->
+        <path d="M192,407.7 L240,392.3" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-dasharray="5,4"/>
+        <!-- 计数波形：每收完一个字节清零，清零点落在对应字节格的右边界上 -->
+        <path d="M240,392.3 L240,440 L272,429.7 L272,440 L304,429.7 L304,440 L336,429.7 L336,440 L368,429.7 L368,440 L400,429.7 L400,440 L432,429.7 L432,440 L464,429.7 L464,440"
+              fill="none" stroke="#2d3142" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M464,440 L592,232" fill="none" stroke="#bf4520" stroke-width="1.6"/>
+        <!-- 到期后计数器回到 0 继续往上数，计数速率没变，所以斜率与红线相同（1.625） -->
+        <path d="M592,232 L592,440 L672,310" fill="none" stroke="#2d3142" stroke-width="1.4" stroke-linejoin="round"/>
+        <text x="680" y="302" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">…</text>
+        <circle cx="592" cy="232" r="4" fill="#bf4520"/>
+
+        <g font-size="12" font-weight="500" fill="#4f5d75" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="336" y="310" text-anchor="middle">帧到来前定时器一直在计数，数值不定</text>
+          <text x="336" y="330" text-anchor="middle">每收到 1 个字节，计数器清零</text>
+          <text x="336" y="350" text-anchor="middle">字节间隔约 87 µs，计不满 1750</text>
+          <text x="708" y="330">计满 1750 µs 触发更新中断</text>
+          <text x="708" y="350">一帧结束，通知任务取走整帧</text>
+          <text x="708" y="370">之后从 0 继续计数，用来量响应时延</text>
+        </g>
+
+        <!-- 编者按 -->
+        <text x="208" y="500" fill="#5a6580" font-size="12" font-weight="500" font-style="italic" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">注意：一帧内部任意两个字节的停顿也必须小于 T3.5，否则这一帧会被切成两段，两段都因 CRC 对不上而被丢弃。</text>
+      </svg>

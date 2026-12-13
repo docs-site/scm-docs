@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modbus-layers-title modbus-layers-desc" id="modbus-layers-root">
+        <title id="modbus-layers-title">Modbus 的协议层次</title>
+        <desc id="modbus-layers-desc">四层结构：最上层是 Modbus 唯一规定的 PDU，其下寻址与校验、传输链路、物理介质分别由 RTU 与 TCP 两种封装各自提供。</desc>
+  <defs>
+      <style>#modbus-layers-root { --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', 'Songti SC', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --font-sans-cn:  'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      #modbus-layers-root { font-family: var(--font-sans-cn); color: var(--color-ink); }
+      #modbus-layers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#modbus-layers-root .diagram-container { overflow-x: visible; }
+}</style>
+  </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- 列标题（对应下方三行分列） -->
+        <text x="96" y="172" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">RTU 与 ASCII（串口）</text>
+        <text x="512" y="172" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">TCP（以太网）</text>
+
+        <!-- 第一层：两种形态共用，唯一由 Modbus 规定的部分 -->
+        <rect x="96" y="56" width="824" height="80" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <text x="120" y="100" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">应用语义：PDU</text>
+        <text x="120" y="122" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">PDU = FC + DATA ≤ 252B</text>
+        <text x="470" y="100" fill="#5a6580" font-size="12" font-style="italic" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">同一份 PDU，换的只是外面的信封</text>
+        <text x="896" y="100" fill="#bf4520" font-size="12" font-weight="600" text-anchor="end" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">两种形态共用</text>
+
+        <!-- 第二层 -->
+        <rect x="96" y="184" width="400" height="80" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="120" y="228" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">寻址与校验</text>
+        <text x="120" y="250" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">ADDR 1B + CRC16 2B</text>
+
+        <rect x="512" y="184" width="408" height="80" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="536" y="228" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">报文头</text>
+        <text x="536" y="250" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">MBAP 7B</text>
+
+        <!-- 第三层 -->
+        <rect x="96" y="280" width="400" height="80" fill="#ececec" stroke="#2d3142" stroke-width="1" stroke-opacity="0.30"/>
+        <text x="120" y="324" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">串行链路</text>
+        <text x="120" y="346" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">UART 8N1</text>
+
+        <rect x="512" y="280" width="408" height="80" fill="#ececec" stroke="#2d3142" stroke-width="1" stroke-opacity="0.30"/>
+        <text x="536" y="324" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">传输连接</text>
+        <text x="536" y="346" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">TCP :502</text>
+
+        <!-- 第四层 -->
+        <rect x="96" y="376" width="400" height="80" fill="#ececec" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+        <text x="120" y="420" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">物理与介质</text>
+        <text x="120" y="442" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">RS-485 · RS-232 · TTL</text>
+
+        <rect x="512" y="376" width="408" height="80" fill="#ececec" stroke="#2d3142" stroke-width="1" stroke-opacity="0.12"/>
+        <text x="536" y="420" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">物理与介质</text>
+        <text x="536" y="442" fill="#4f5d75" font-size="11" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.04em">Ethernet · WiFi · 4G</text>
+
+        <!-- 图例 -->
+        <rect x="96" y="500" width="20" height="16" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.08"/>
+        <text x="128" y="513" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">Modbus 规定</text>
+        <rect x="288" y="500" width="20" height="16" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="320" y="513" fill="#4f5d75" font-size="12" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">承载介质提供</text>
+      </svg>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modbus-rtu-states-title modbus-rtu-states-desc" id="modbus-rtu-states-root">
+        <title id="modbus-rtu-states-title">RTU 接收与发送的状态</title>
+        <desc id="modbus-rtu-states-desc">接收一侧从空闲出发，收到第一个字符进入接收中，每收到一个字符两个计时重新开始；T1.5 到期丢弃整帧，T3.5 到期检查帧，帧损坏的丢弃且不回复，完好的交给应用层处理；发送一侧从空闲进入发送中，最后一个字符之后等 T3.5 到期才回到空闲。</desc>
+        <defs>
+      <style>#modbus-rtu-states-root { --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', 'Songti SC', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --font-sans-cn:  'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      #modbus-rtu-states-root { font-family: var(--font-sans-cn); color: var(--color-ink); }
+      #modbus-rtu-states-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#modbus-rtu-states-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="modbus-rtu-states-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker><marker id="modbus-rtu-states-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker><marker id="modbus-rtu-states-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <path d="M280 66 V96" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M280 144 V200" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M360 228 H520" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M280 256 V320" fill="none" stroke="#bf4520" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow-accent)"/>
+        <path d="M360 348 H520" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M280 376 V432" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M360 120 H720 A8 8 0 0 1 728 128 V216 A8 8 0 0 0 736 224 H760" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M836 256 V320" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M200 214 H176 A8 8 0 0 0 168 222 V234 A8 8 0 0 0 176 242 H200" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <path d="M868 200 V188 A16 16 0 0 1 900 188 V200" fill="none" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#modbus-rtu-states-arrow)"/>
+        <text x="200" y="40" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">接收</text>
+        <text x="760" y="40" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">发送</text>
+        <circle cx="280" cy="60" r="6" fill="#2d3142"/>
+        <text x="296" y="64" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">上电后的初始状态</text>
+        <rect x="290" y="74" width="72" height="16" rx="2" fill="#f5f5f5"/><text x="294" y="86" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">T3.5 到期</text>
+        <rect x="290" y="154" width="128" height="32" rx="2" fill="#f5f5f5"/><text x="294" y="166" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">收到第一个字符</text><text x="294" y="184" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">启动 T1.5 和 T3.5</text>
+        <rect x="290" y="280" width="132" height="16" rx="2" fill="#f5f5f5"/><text x="294" y="292" fill="#bf4520" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">T3.5 到期，一帧结束</text>
+        <rect x="290" y="396" width="44" height="16" rx="2" fill="#f5f5f5"/><text x="294" y="408" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">帧完好</text>
+        <rect x="54" y="212" width="104" height="32" rx="2" fill="#f5f5f5"/><text x="154" y="224" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">每收到一个字符</text><text x="154" y="242" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">两个计时重新开始</text>
+        <rect x="404" y="202" width="72" height="16" rx="2" fill="#f5f5f5"/><text x="440" y="214" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">T1.5 到期</text>
+        <rect x="418" y="322" width="44" height="16" rx="2" fill="#f5f5f5"/><text x="440" y="334" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">帧损坏</text>
+        <rect x="566" y="94" width="68" height="16" rx="2" fill="#f5f5f5"/><text x="600" y="106" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">要发送一帧</text>
+        <rect x="846" y="268" width="104" height="32" rx="2" fill="#f5f5f5"/><text x="850" y="280" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">最后一个字符之后</text><text x="850" y="298" fill="#2d3142" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">T3.5 到期</text>
+        <rect x="764" y="158" width="152" height="16" rx="2" fill="#f5f5f5"/>
+        <text x="912" y="170" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="end">发出一个字符，启动 T3.5</text>
+        <circle cx="280" cy="444" r="8" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+        <circle cx="280" cy="444" r="5" fill="#2d3142"/>
+        <text x="296" y="448" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">交给应用层处理，之后回到空闲</text>
+        <circle cx="836" cy="332" r="8" fill="#f5f5f5" stroke="#2d3142" stroke-width="1.4"/>
+        <circle cx="836" cy="332" r="5" fill="#2d3142"/>
+        <text x="836" y="360" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">回到空闲，总线才能交给别人</text>
+        <rect x="200" y="96" width="160" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="280" y="116" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">空闲</text>
+        <text x="280" y="136" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">总线上没有通信</text>
+        <rect x="200" y="200" width="160" height="56" rx="6" fill="#bf4520" stroke="#bf4520" stroke-width="1" fill-opacity="0.10"/>
+        <text x="280" y="224" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">接收中</text>
+        <text x="280" y="244" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">两个计时都在走</text>
+        <rect x="520" y="200" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="600" y="224" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">丢弃整帧</text>
+        <text x="600" y="244" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">这一帧不完整</text>
+        <rect x="200" y="320" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="280" y="344" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">检查帧</text>
+        <text x="280" y="364" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">CRC、奇偶校验、地址</text>
+        <rect x="520" y="320" width="160" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="600" y="344" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">丢弃整帧</text>
+        <text x="600" y="364" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">不回复主站</text>
+        <rect x="760" y="200" width="152" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="836" y="224" fill="#2d3142" font-size="14" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">发送中</text>
+        <text x="836" y="244" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif" text-anchor="middle">逐个字符发出</text>
+      </svg>

@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 888" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modbus-frame-gates-title modbus-frame-gates-desc" id="modbus-frame-gates-root">
+        <title id="modbus-frame-gates-title">一帧请求的八道校验</title>
+        <desc id="modbus-frame-gates-desc">一帧请求依次通过长度、CRC、地址、广播、功能码、语法、范围、执行八道校验：前两关不过时丢弃并计入错误帧，地址不符或广播的读命令不处理，后四关不过时回异常响应 01、03、02、04，全部通过才执行并回正常响应。</desc>
+        <defs>
+      <style>#modbus-frame-gates-root { --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', 'Songti SC', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --font-sans-cn:  'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      #modbus-frame-gates-root { font-family: var(--font-sans-cn); color: var(--color-ink); }
+      #modbus-frame-gates-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#modbus-frame-gates-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="modbus-frame-gates-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="modbus-frame-gates-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="modbus-frame-gates-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <text x="48" y="24" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">起点：任务刚从环形缓冲取出一帧完整字节</text>
+        <text x="392" y="24" fill="#4f5d75" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">不过这一关时，从站的反应</text>
+
+        <!-- 连接线（先画，压在节点下面）。橙色竖线：通过，继续下一关 -->
+        <g fill="none" stroke="#bf4520" stroke-width="1.4">
+          <line x1="264" y1="112" x2="264" y2="128" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="204" x2="264" y2="220" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="296" x2="264" y2="312" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="388" x2="264" y2="404" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="480" x2="264" y2="496" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="572" x2="264" y2="588" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="664" x2="264" y2="680" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+          <line x1="264" y1="756" x2="264" y2="776" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+        </g>
+
+        <!-- 分支标签：通过写“是”，不过写“否” -->
+        <g font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <rect x="272" y="113" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="124" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="205" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="216" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="297" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="308" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="389" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="400" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="481" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="492" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="573" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="584" fill="#bf4520" text-anchor="middle">是</text>
+          <rect x="272" y="665" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="280" y="676" fill="#bf4520" text-anchor="middle">是</text>
+
+          <rect x="366" y="69" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="80" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="161" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="172" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="253" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="264" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="345" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="356" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="437" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="448" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="529" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="540" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="621" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="632" fill="#4f5d75" text-anchor="middle">否</text>
+          <rect x="366" y="713" width="16" height="14" rx="2" fill="#f5f5f5"/>
+          <text x="374" y="724" fill="#4f5d75" text-anchor="middle">否</text>
+        </g>
+
+        <!-- 八道关 -->
+        <g fill="#ffffff" stroke="#2d3142" stroke-width="1">
+          <polygon points="264,40 360,76 264,112 168,76"/>
+          <polygon points="264,132 360,168 264,204 168,168"/>
+          <polygon points="264,224 360,260 264,296 168,260"/>
+          <polygon points="264,316 360,352 264,388 168,352"/>
+          <polygon points="264,408 360,444 264,480 168,444"/>
+          <polygon points="264,500 360,536 264,572 168,536"/>
+          <polygon points="264,592 360,628 264,664 168,628"/>
+          <polygon points="264,684 360,720 264,756 168,720"/>
+        </g>
+        <g font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="264" y="72">长度在 4 到 256</text>
+          <text x="264" y="90">字节之间？</text>
+          <text x="264" y="173">CRC16 正确？</text>
+          <text x="264" y="256">地址是本机</text>
+          <text x="264" y="274">或广播 0？</text>
+          <text x="264" y="348">不是广播</text>
+          <text x="264" y="366">的读命令？</text>
+          <text x="264" y="440">功能码</text>
+          <text x="264" y="458">有回调？</text>
+          <text x="264" y="532">报文语法</text>
+          <text x="264" y="550">合规？</text>
+          <text x="264" y="624">地址范围</text>
+          <text x="264" y="642">合法？</text>
+          <text x="264" y="716">回调执行</text>
+          <text x="264" y="734">成功？</text>
+        </g>
+
+        <!-- 不过时的反应 -->
+        <g font-size="13" font-weight="600" fill="#2d3142" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="392" y="74">丢弃，不回复</text>
+          <text x="392" y="166">丢弃，不回复</text>
+          <text x="392" y="258">不处理</text>
+          <text x="392" y="350">不处理</text>
+          <text x="392" y="442">异常响应，异常码 01</text>
+          <text x="392" y="534">异常响应，异常码 03</text>
+          <text x="392" y="626">异常响应，异常码 02</text>
+          <text x="392" y="718">异常响应，异常码 04</text>
+        </g>
+        <g font-size="12" font-weight="500" fill="#4f5d75" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="392" y="92">帧已经坏了，里面的地址也不可信；错误帧数加 1</text>
+          <text x="392" y="184">同上；错误帧数加 1</text>
+          <text x="392" y="276">是别的从站的帧，不计数</text>
+          <text x="392" y="368">广播只用于写命令</text>
+          <text x="392" y="460">非法功能码：本站没有实现它</text>
+          <text x="392" y="552">非法数据值：长度、数量、字节数或取值不合规</text>
+          <text x="392" y="644">非法数据地址：越出 16 位地址空间，或越出数据表</text>
+          <text x="392" y="736">从站故障：回调执行失败</text>
+        </g>
+
+        <!-- 左侧：计数在哪里变化 -->
+        <g font-size="12" font-weight="500" fill="#4f5d75" text-anchor="end" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+          <text x="148" y="344">过了地址这一关，</text>
+          <text x="148" y="362">合法命令数加 1</text>
+          <text x="148" y="528">异常响应每发出一个，</text>
+          <text x="148" y="546">异常数加 1</text>
+        </g>
+
+        <!-- 终点 -->
+        <rect x="96" y="776" width="296" height="48" rx="24" fill="#f5f5f5"/>
+        <rect x="96" y="776" width="296" height="48" rx="24" fill="#bf4520" stroke="#bf4520" stroke-width="1.2" fill-opacity="0.08"/>
+        <text x="264" y="796" fill="#2d3142" font-size="13" font-weight="600" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">执行完成</text>
+        <text x="264" y="814" fill="#4f5d75" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">非广播：回正常响应；广播：不回复</text>
+        <text x="416" y="796" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">广播的帧无论走到哪一关都不回复，</text>
+        <text x="416" y="814" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">即使出错也不发异常响应，异常数不增加</text>
+
+        <!-- 图例 -->
+        <line x1="48" y1="848" x2="912" y2="848" stroke="#2d3142" stroke-width="0.8" stroke-opacity="0.10"/>
+        <line x1="64" y1="872" x2="100" y2="872" stroke="#bf4520" stroke-width="1.4" marker-end="url(#modbus-frame-gates-arrow-accent)"/>
+        <text x="112" y="876" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">通过这一关，继续往下</text>
+      </svg>

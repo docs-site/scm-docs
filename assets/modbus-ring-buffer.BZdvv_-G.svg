@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 960 536" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="modbus-ring-buffer-title modbus-ring-buffer-desc" id="modbus-ring-buffer-root">
+        <title id="modbus-ring-buffer-title">接收环形缓冲的下标与交接</title>
+        <desc id="modbus-ring-buffer-desc">串口中断把收到的字节依次写入环形缓冲并推进 rxHead，modbusTask 取走字节并推进 rxTail；一帧到齐时两下标之间就是这一帧，取走后两下标追平，缓冲为空。</desc>
+        <defs>
+      <style>#modbus-ring-buffer-root { --color-paper:   #f5f5f5;
+      --color-paper-2: #ececec;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-soft:    #5a6580;
+      --color-accent:  #bf4520;
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif SC', 'Songti SC', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+      --font-sans-cn:  'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+      #modbus-ring-buffer-root { font-family: var(--font-sans-cn); color: var(--color-ink); }
+      #modbus-ring-buffer-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#modbus-ring-buffer-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="modbus-ring-buffer-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/>
+          </marker>
+          <marker id="modbus-ring-buffer-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#bf4520"/>
+          </marker>
+          <marker id="modbus-ring-buffer-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+            <polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/>
+          </marker>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+
+        <!-- 快照一 -->
+        <text x="48" y="76" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">快照一：8 字节的帧刚到齐，任务还没来取</text>
+
+        <!-- 下标标记：画在格子上面，箭头指向下一个位置 -->
+        <text x="284" y="128" fill="#4f5d75" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">rxTail = 0</text>
+        <polygon points="279,136 289,136 284,148" fill="#4f5d75"/>
+        <text x="476" y="128" fill="#bf4520" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">rxHead = 8</text>
+        <polygon points="471,136 481,136 476,148" fill="#bf4520"/>
+
+        <!-- 16 个格子（实际 512 个）：0 到 7 是这一帧的字节 -->
+        <g fill="#ffffff" stroke="#2d3142" stroke-width="1" stroke-opacity="0.30">
+          <rect x="272" y="152" width="24" height="40"/>
+          <rect x="296" y="152" width="24" height="40"/>
+          <rect x="320" y="152" width="24" height="40"/>
+          <rect x="344" y="152" width="24" height="40"/>
+          <rect x="368" y="152" width="24" height="40"/>
+          <rect x="392" y="152" width="24" height="40"/>
+          <rect x="416" y="152" width="24" height="40"/>
+          <rect x="440" y="152" width="24" height="40"/>
+        </g>
+        <g fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22">
+          <rect x="464" y="152" width="24" height="40"/>
+          <rect x="488" y="152" width="24" height="40"/>
+          <rect x="512" y="152" width="24" height="40"/>
+          <rect x="536" y="152" width="24" height="40"/>
+          <rect x="560" y="152" width="24" height="40"/>
+          <rect x="584" y="152" width="24" height="40"/>
+          <rect x="608" y="152" width="24" height="40"/>
+          <rect x="632" y="152" width="24" height="40"/>
+        </g>
+        <g font-size="12" fill="#2d3142" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">
+          <text x="284" y="169">01</text>
+          <text x="308" y="169">04</text>
+          <text x="332" y="169">00</text>
+          <text x="356" y="169">00</text>
+          <text x="380" y="169">00</text>
+          <text x="404" y="169">09</text>
+          <text x="428" y="169">30</text>
+          <text x="452" y="169">0C</text>
+        </g>
+        <!-- 下标写在格子底部 -->
+        <g font-size="12" fill="#5a6580" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">
+          <text x="284" y="186">0</text>
+          <text x="308" y="186">1</text>
+          <text x="332" y="186">2</text>
+          <text x="356" y="186">3</text>
+          <text x="380" y="186">4</text>
+          <text x="404" y="186">5</text>
+          <text x="428" y="186">6</text>
+          <text x="452" y="186">7</text>
+          <text x="476" y="186">8</text>
+          <text x="500" y="186">9</text>
+          <text x="524" y="186">10</text>
+          <text x="548" y="186">11</text>
+          <text x="572" y="186">12</text>
+          <text x="596" y="186">13</text>
+          <text x="620" y="186">14</text>
+          <text x="644" y="186">15</text>
+        </g>
+
+        <!-- 快照一的读数 -->
+        <text x="688" y="164" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">待取 8 个字节</text>
+        <text x="688" y="184" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">(8 - 0) mod 512 = 8</text>
+
+        <!-- 快照二 -->
+        <text x="48" y="280" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">快照二：任务取走这一帧之后</text>
+        <text x="476" y="332" fill="#bf4520" font-size="12" font-weight="500" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">rxTail = rxHead = 8</text>
+        <polygon points="471,340 481,340 476,352" fill="#bf4520"/>
+
+        <g fill="none" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.22">
+          <rect x="272" y="356" width="24" height="40"/>
+          <rect x="296" y="356" width="24" height="40"/>
+          <rect x="320" y="356" width="24" height="40"/>
+          <rect x="344" y="356" width="24" height="40"/>
+          <rect x="368" y="356" width="24" height="40"/>
+          <rect x="392" y="356" width="24" height="40"/>
+          <rect x="416" y="356" width="24" height="40"/>
+          <rect x="440" y="356" width="24" height="40"/>
+          <rect x="464" y="356" width="24" height="40"/>
+          <rect x="488" y="356" width="24" height="40"/>
+          <rect x="512" y="356" width="24" height="40"/>
+          <rect x="536" y="356" width="24" height="40"/>
+          <rect x="560" y="356" width="24" height="40"/>
+          <rect x="584" y="356" width="24" height="40"/>
+          <rect x="608" y="356" width="24" height="40"/>
+          <rect x="632" y="356" width="24" height="40"/>
+        </g>
+        <g font-size="12" fill="#5a6580" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace">
+          <text x="284" y="390">0</text>
+          <text x="308" y="390">1</text>
+          <text x="332" y="390">2</text>
+          <text x="356" y="390">3</text>
+          <text x="380" y="390">4</text>
+          <text x="404" y="390">5</text>
+          <text x="428" y="390">6</text>
+          <text x="452" y="390">7</text>
+          <text x="476" y="390">8</text>
+          <text x="500" y="390">9</text>
+          <text x="524" y="390">10</text>
+          <text x="548" y="390">11</text>
+          <text x="572" y="390">12</text>
+          <text x="596" y="390">13</text>
+          <text x="620" y="390">14</text>
+          <text x="644" y="390">15</text>
+        </g>
+        <!-- 旧字节还留在格子里，但已经没人读它们 -->
+        <g font-size="12" fill="#2d3142" text-anchor="middle" font-family="'Geist Mono', ui-monospace, monospace" opacity="0.35">
+          <text x="284" y="373">01</text>
+          <text x="308" y="373">04</text>
+          <text x="332" y="373">00</text>
+          <text x="356" y="373">00</text>
+          <text x="380" y="373">00</text>
+          <text x="404" y="373">09</text>
+          <text x="428" y="373">30</text>
+          <text x="452" y="373">0C</text>
+        </g>
+
+        <!-- 快照二的读数 -->
+        <text x="688" y="368" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">待取 0 个字节</text>
+        <text x="688" y="388" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist Mono', ui-monospace, monospace">(8 - 8) mod 512 = 0</text>
+
+        <!-- 两个角色 -->
+        <rect x="48" y="432" width="408" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="48" y="432" width="408" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="68" y="454" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">USART2 接收中断</text>
+        <text x="68" y="474" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">写入字节，只把 rxHead 往前推</text>
+
+        <rect x="504" y="432" width="408" height="56" rx="6" fill="#f5f5f5"/>
+        <rect x="504" y="432" width="408" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="524" y="454" fill="#2d3142" font-size="13" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">modbusTask</text>
+        <text x="524" y="474" fill="#4f5d75" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">取走字节，只把 rxTail 往前推</text>
+
+        <text x="48" y="516" fill="#5a6580" font-size="12" font-weight="500" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif">缓冲共 512 格，图中只画 16 格；下标过了 511 回到 0。两下标相差 512 就是装满，此时新字节丢弃并记下溢出。</text>
+      </svg>
